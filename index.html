@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>锚 · 七年 · 拥抱</title><meta name="description" content="小伞和岁岁的七年。轻触水晶，走进记忆。"><meta name="theme-color" content="#102627"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="锚"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>锚 · 七年 · 拥抱</title><meta name="description" content="小伞和岁岁的七年。轻触水晶，走进记忆。"><meta name="theme-color" content="#102627"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}body{margin:0;display:grid;place-items:center;background:#081621;color:#fff3cf;height:100vh;height:100dvh;overflow:hidden;font:14px 'Microsoft YaHei',sans-serif}main{position:relative;width:min(100vw,177.77778vh);width:min(100vw,177.77778dvh);aspect-ratio:16/9;overflow:hidden;user-select:none}canvas{display:block;width:100%;height:100%;-webkit-touch-callout:none;touch-action:none;-webkit-tap-highlight-color:transparent;cursor:pointer}nav{position:absolute;top:3.5%;right:2%;display:flex;gap:7px}button{color:#fffce6;border:1px solid #fff9d544;border-radius:50%;background:#15343e7a;cursor:pointer;width:clamp(30px,3vw,43px);aspect-ratio:1;font:18px Georgia;backdrop-filter:blur(7px)}button:hover{background:#14374abc}aside{position:absolute;top:3.8%;right:calc(3% + 15vw);background:#0b2139d9;padding:9px 19px;line-height:1.6;pointer-events:none;font-size:clamp(11px,1.1vw,16px);border-radius:6px;max-width:65%;opacity:0;transition:opacity .3s}#rotate{display:none}@media(orientation:portrait){#rotate{display:block;position:absolute;top:18%}aside{top:22%}}
 #replayMenu{position:absolute;z-index:2;right:2%;top:calc(3.5% + clamp(37px,3vw + 8px,51px));padding:7px;width:clamp(182px,19vw,241px);border:1px solid #f8d99d52;border-radius:12px;background:linear-gradient(148deg,#1c354bf5,#101932f5);box-shadow:0 8px 30px #0003;backdrop-filter:blur(12px)}
@@ -191,10 +191,60 @@ main:has(#vault:not([hidden])) nav,body:has(#vault:not([hidden])) #rotate{visibi
  #skyHint{bottom:2%}
 }
 
-</style><span id="rotate">横屏体验 · 轻触画面两侧行走</span><main><div id="loadGame" style="position:absolute;inset:0;z-index:99;background:#102627 url(art-pond.webp) center/cover;display:grid;place-items:center;color:#fff6dc;text-shadow:0 1px 7px #122b31;font:clamp(14px,1.6vw,28px) SimSun,serif;letter-spacing:.18em"><span style="padding:1em 1.7em;background:#0c343658;border-radius:40px">锚 · 七年</span></div><header id="bookTitle"><h1 aria-label="锚"><svg width="1.06em" height="1em" viewBox="0 0 116 110" fill="currentColor" style="filter:drop-shadow(1px 3px 1px #153c3d)">
+
+#full7,#phoneNote7{display:none}
+html.mobile7{overflow:hidden;background:#102627}
+html.mobile7 body{position:fixed;inset:0 auto auto 0;width:100vw;grid-template:100% / 100%;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.mobile7 main{aspect-ratio:16/9;--unit7:1vw}
+.mobile7 main>canvas{width:100%;height:100%}
+html.mobile7,html.mobile7 body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
+.mobile7 #full7{display:grid;touch-action:manipulation}
+.mobile7 nav button:not(#toMerge){width:clamp(30px,calc(var(--unit7)*8.8),43px);width:clamp(30px,min(10dvh,var(--unit7)*8.8),43px)}
+.mobile7 nav button:hover{transform:none}
+.mobile7 #rotate{pointer-events:none}
+.mobile7 #phoneNote7:not([hidden]){display:block;position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:7%;width:max-content;max-width:85%;box-sizing:border-box;color:#fff2cf;background:#132e35eb;border:1px solid #e2c88c52;border-radius:10px;padding:10px 16px;line-height:1.75;font:14px/1.75 SimSun,serif;pointer-events:none;text-align:center}
+.mobile7 main>canvas{touch-action:none}
+.mobile7 #bookTitle{top:6%;bottom:0}
+.mobile7 #bookTitle h1{width:max-content;margin:0 auto;font-size:clamp(26px,10.3vh,89px);font-size:clamp(26px,calc(var(--unit7)*5.9),89px)}
+.mobile7 #bookTitle h1:after{font-size:.16em;letter-spacing:.19em;text-shadow:0 1px 3px #18302c;margin-top:.58em}
+.mobile7 #bookTitle p{top:auto;bottom:4%;font-size:clamp(12px,3dvh,20px);margin:0}
+.mobile7 #bookTitle p:after,.mobile7 #bookTitle p:before{width:calc(var(--unit7)*4.2);margin:0 .85em}
+@media (orientation:landscape){
+ .mobile7 nav{top:3%;right:2.4%;gap:clamp(2px,calc(var(--unit7)*.8),10px)}
+ .mobile7 #toMerge{font-size:clamp(11px,3.2dvh,17px);padding:4px;height:34px}
+ .mobile7 #toMerge svg{width:1.35em}
+ .mobile7 aside,.mobile7 #replayMenu{top:calc(3% + clamp(34px,calc(var(--unit7)*5.625),43px) + 4px);right:2.6%;max-height:calc(100% - 66px);overflow:auto;margin:0}
+ .mobile7 aside{font-size:13px}
+ .mobile7 #zoomPic img{max-width:96%;max-height:93%}
+ .mobile7 #replayMenu button{padding:7px 9px;font-size:14px}
+ .mobile7 #resume{bottom:1.5%;right:3%}
+ .mobile7 #vault .leave{right:3%;top:3%}
+ .mobile7 #vault #leaf{left:5%;right:5%;bottom:4%}
+ .mobile7 #after #quote{width:min(100%,165dvh)}
+ .mobile7 #after.partial{padding-bottom:7%}
+}
+@media(orientation:portrait){
+ .mobile7 #rotate{display:flex;position:fixed;left:0;width:100%;top:clamp(3%,calc(50% - 28.125vw - 14vh),42%);align-items:center;justify-content:center;gap:12px;letter-spacing:.14em;color:#f8e9c3;font:clamp(13px,3.5vw,18px) KaiTi,serif}
+ .mobile7 #rotate:before,.mobile7 #rotate:after{content:"";display:block;width:9vw;height:1px;background:linear-gradient(90deg,transparent,#dbc591)}
+ .mobile7 #rotate:after{transform:rotate(180deg)}
+ .mobile7 #bookTitle h1{font-size:6.4vw}
+ .mobile7 #bookTitle p{font-size:clamp(10px,2.65vw,16px)}
+ .mobile7 nav{top:2%;right:1%}
+ .mobile7 nav button:not(#toMerge){width:clamp(30px,7vw,40px)}
+ .mobile7 #replayMenu{max-height:calc(100% - 50px);overflow:auto;top:36px}
+ .mobile7 #replayMenu button{padding:5px 10px;font-size:13px}
+}
+@media(orientation:landscape) and (max-height:310px){
+ .mobile7 #replayMenu button{padding:4px 10px;font-size:13px}
+ .mobile7 #bookTitle h1{font-size:10dvh}
+ .mobile7 #bookTitle h1:after{font-size:6px}
+ .mobile7 #bookTitle p{font-size:11px}
+}
+
+</style><span id="phoneNote7" role="status" hidden></span><span id="rotate">横屏体验 · 轻触画面两侧行走</span><main><div id="loadGame" style="position:absolute;inset:0;z-index:99;background:#102627 url(art-pond.webp) center/cover;display:grid;place-items:center;color:#fff6dc;text-shadow:0 1px 7px #122b31;font:clamp(14px,1.6vw,28px) SimSun,serif;letter-spacing:.18em"><span style="padding:1em 1.7em;background:#0c343658;border-radius:40px">锚 · 七年</span></div><header id="bookTitle"><h1 aria-label="锚"><svg width="1.06em" height="1em" viewBox="0 0 116 110" fill="currentColor" style="filter:drop-shadow(1px 3px 1px #153c3d)">
 <path d="M24 3L34 8L24 23L37 20L43 25L18 30L3 43L14 25Z M13 39L32 34L38 39L12 44Z M4 57L36 49L41 55L6 62Z M20 42L28 39L23 82L41 71L18 100L13 91Z"/>
 <path d="M38 24L95 15L103 10L114 19L40 29Z M54 9L63 14L65 39L59 34Z M87 1L97 6L81 38L78 32Z M42 43L49 46L47 87L40 95Z M45 45L95 36L102 31L110 39L98 93L90 103L95 43L45 51Z M45 65L91 56L95 61L45 70Z M69 44L76 46L68 92L63 100Z M42 86L96 77L97 84L46 92Z"/>
-</svg></h1><p>轻触花晶，潜入记忆</p></header><canvas width="1280" height="720" aria-label="锚 · 互动故事"></canvas><nav><button id="toMerge" hidden title="跳过时间轴，进入合成" aria-label="跳过时间轴，进入合成"><svg viewBox="0 0 28 28" width="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 7 7-7 7m8-14 7 7-7 7"/></svg>跳过时间轴</button><button id="music" aria-label="开关声音">♪</button><button id="help" aria-label="当前操作提示">?</button><button id="restart" aria-controls="replayMenu" aria-expanded="false" aria-label="重玩菜单">↺</button></nav><section id="replayMenu" hidden aria-label="重玩菜单"><button id="continue">▷　继续故事</button><button id="retry">↻　重新挑战<small id="currentGame"></small></button><button id="branch" hidden>重新开始当前故事</button><button id="newStory">重新开始故事</button></section><aside></aside><button id="resume" hidden></button>
+</svg></h1><p>轻触花晶，潜入记忆</p></header><canvas width="1280" height="720" aria-label="锚 · 互动故事"></canvas><nav><button id="toMerge" hidden title="跳过时间轴，进入合成" aria-label="跳过时间轴，进入合成"><svg viewBox="0 0 28 28" width="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 7 7-7 7m8-14 7 7-7 7"/></svg>跳过时间轴</button><button id="music" aria-label="开关声音">♪</button><button id="help" aria-label="当前操作提示">?</button><button id="restart" aria-controls="replayMenu" aria-expanded="false" aria-label="重玩菜单">↺</button><button id="full7" aria-label="全屏体验" type="button"><svg viewBox="0 0 24 24" width="56%" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M3 15v6h6M21 15v6h-6"/></svg></button></nav><section id="replayMenu" hidden aria-label="重玩菜单"><button id="continue">▷　继续故事</button><button id="retry">↻　重新挑战<small id="currentGame"></small></button><button id="branch" hidden>重新开始当前故事</button><button id="newStory">重新开始故事</button></section><aside></aside><button id="resume" hidden></button>
 <section id="vault" hidden aria-label="年度回忆">
 <canvas id="skyArt"></canvas><header id="skyTop"><button aria-label="上一年">‹</button><h2 id="skyYear"></h2><button aria-label="下一年">›</button></header>
 <button class="leave">回到时光轴</button><div id="skyDots"></div><div id="skyHint"></div><div id="skyPeek" hidden></div>
@@ -318,7 +368,6 @@ document.addEventListener('pointerdown',e=>{
  if(!menu.hidden&&!menu.contains(e.target)&&!toggle.contains(e.target)){e.preventDefault();e.stopPropagation();menuOpen(false)}
 },true);
 function audio(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.connect(ac.destination);track=ac.createGain();track.connect(master);let buf=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),a=buf.getChannelData(0),n=0;for(let i=0;i<a.length;i++){n=n*.985+(Math.random()-.5)*.028;a[i]=n}wind=ac.createBufferSource();wind.buffer=buf;wind.loop=true;let windGain=ac.createGain();windGain.gain.value=.54;wind.connect(windGain);windGain.connect(master);wind.start()}ac.resume()?.catch(()=>{});master.gain.value=muted?0:.19}catch{ac=null}}
-
 function wakeAudio7(){
  if(document.hidden||muted||!menu.hidden||!ac||ac.state==='running'||ac.state==='closed')return
  try{ac.resume()?.catch(()=>{})}catch{}
@@ -661,7 +710,7 @@ let {x,y,r,j,l}=b;j=1-j;
 group(x,y,()=>{glow(0,0,r*1.35,j?'#ff936759':'#ffdf8852');
 if(l===3){glow(0,0,r*1.2);for(let k of [-1,0,1])oval(k*26,0,6,6,'#fff4d0');return}
 c.beginPath();c.ellipse(0,0,r*.994,r*.965,0,0,2*PI);c.clip();
-if(l===2&&j){c.filter='hue-rotate(-40deg)';pic('stone4',-r,-r,2*r,2*r);c.filter='none';oval(0,0,.67*r,.43*r,grad(-30,30,'#7e3531','#a8493d'));pic('label5',-r*.61,-r*.315,1.22*r,.63*r)}
+if(l===2&&j){if(!mobile7&&typeof c.filter==='string'){c.filter='hue-rotate(-40deg)';pic('stone4',-r,-r,2*r,2*r);c.filter='none'}else c.drawImage(ruby7(),-r,-r,2*r,2*r);oval(0,0,.67*r,.43*r,grad(-30,30,'#7e3531','#a8493d'));pic('label5',-r*.61,-r*.315,1.22*r,.63*r)}
 else pic('stone'+(2*l+j),-r,-r,2*r,2*r)
 })
 }
@@ -3651,6 +3700,105 @@ function bindScrub(){
 }
 bindScrub()
 
+const mobile7=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPod|iPad/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+
+function fit7(){
+ const win=window.visualViewport
+ if(win&&Math.abs(win.scale-1)>.01)return
+ const w=Math.min(innerWidth,win?.width||innerWidth),h=Math.min(innerHeight,win?.height||innerHeight)
+ if(!w||!h)return
+ const body=document.body,main=document.querySelector('main')
+ const style=getComputedStyle(body)
+ const width=w-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)
+ const height=h-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom)
+ const scale=Math.min(width/1280,height/720)
+ if(!(scale>0))return
+ body.style.width=w+'px';body.style.height=h+'px'
+ body.style.left=(win?.offsetLeft||0)+'px';body.style.top=(win?.offsetTop||0)+'px'
+ main.style.width=1280*scale+'px';main.style.height=720*scale+'px'
+ main.style.setProperty('--unit7',12.8*scale+'px')
+}
+function installMobile7(){
+ if(!mobile7)return
+ const doc=document,root=doc.documentElement,full=doc.getElementById('full7'),rotate=doc.getElementById('rotate'),note=doc.getElementById('phoneNote7')
+ root.classList.add('mobile7')
+ rotate.textContent='请横屏，陪他们走过七年'
+ let timer=0,pending=false,ownLock=false,tried=false
+ const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+ const active=()=>doc.fullscreenElement||doc.webkitFullscreenElement||matchMedia('(display-mode: standalone)').matches||navigator.standalone
+ const request=root.requestFullscreen||root.webkitRequestFullscreen
+ const can=!!request&&doc.fullscreenEnabled!==false&&doc.webkitFullscreenEnabled!==false
+ function notice(text){clearTimeout(timer);note.textContent=text;note.hidden=false;timer=setTimeout(()=>{note.hidden=true},4200)}
+ let pendingFrame=0
+ function measure(){if(!pendingFrame)pendingFrame=requestAnimationFrame(()=>{pendingFrame=0;fit7()})}
+ function state(){
+  let on=!!active()
+  let standalone=on&&!doc.fullscreenElement&&!doc.webkitFullscreenElement
+  full.style.display=standalone?'none':''
+  full.setAttribute('aria-pressed',String(on))
+  full.title=on?'退出全屏':'全屏体验';full.setAttribute('aria-label',full.title)
+  full.querySelector('path').setAttribute('d',on?'M3 9h6V3M15 3v6h6M3 15h6v6M21 15h-6v6':'M9 3H3v6M15 3h6v6M3 15v6h6M21 15v6h-6')
+  if(!on&&ownLock){try{screen.orientation.unlock()}catch{}ownLock=false}
+  if(on)note.hidden=true
+  measure()
+ }
+ function fallback(){notice(apple?'请用 Safari 打开，点「分享」→「添加到主屏幕」，再从桌面横屏打开。':'当前浏览器未开放全屏。请用系统浏览器或 Chrome 横屏打开。')}
+ async function enter(manual){
+  tried=true
+  if(active()||pending)return
+  if(!can){if(manual)fallback();return}
+  pending=true
+  try{
+   await request.call(root,{navigationUI:'hide'})
+   if(doc.fullscreenElement&&screen.orientation?.lock){
+    try{await screen.orientation.lock('landscape');ownLock=true;if(!active()){screen.orientation.unlock();ownLock=false}}catch{}
+   }
+  }catch{if(manual)fallback()}
+  finally{pending=false;state()}
+ }
+ full.addEventListener('click',async e=>{
+  e.stopPropagation();tried=true
+  if(active()){
+   try{await (doc.exitFullscreen||doc.webkitExitFullscreen).call(doc)}catch{}
+   state()
+  }else await enter(true)
+ })
+ // Touchend is the activation gesture on mobile browsers. The story already began at pointerdown.
+ let openingTap=false
+ cv.addEventListener('pointerdown',e=>{if(e.isPrimary)openingTap=!tried&&s.stage==='anchor'&&e.button===0},true)
+ const tapped=()=>{if(openingTap&&s.stage==='fall'&&!tried&&can)enter(false);openingTap=false}
+ cv.addEventListener('pointerup',tapped,true)
+ cv.addEventListener('touchend',tapped,{passive:true})
+ cv.addEventListener('pointercancel',()=>{openingTap=false})
+ doc.addEventListener('fullscreenchange',state)
+ doc.addEventListener('webkitfullscreenchange',state)
+ window.addEventListener('resize',measure)
+ window.visualViewport?.addEventListener('resize',measure)
+ window.visualViewport?.addEventListener('scroll',measure)
+ window.addEventListener('pageshow',measure)
+ window.addEventListener('orientationchange',()=>{measure();setTimeout(measure,350)})
+ if(window.ResizeObserver)new ResizeObserver(measure).observe(document.body)
+ state();fit7()
+}
+function ruby7(){
+ // Same hue rotation as the existing CSS filter, in browsers without Canvas filters.
+ if(images.soldierRuby)return images.soldierRuby
+ const src=images.stone4
+ return images.soldierRuby=layer(src.width,src.height,()=>{
+  c.drawImage(src,0,0)
+  const data=c.getImageData(0,0,src.width,src.height),p=data.data
+  const a=Math.cos(-40*Math.PI/180),b=Math.sin(-40*Math.PI/180)
+  for(let i=0;i<p.length;i+=4){
+   const r=p[i],g=p[i+1],v=p[i+2],y=.213*r+.715*g+.072*v
+   p[i]=y+(r-y)*a+(v-y)*b
+   p[i+1]=y+(g-y)*a+(.143*r+.14*g-.283*v)*b
+   p[i+2]=y+(v-y)*a+(y-r)*b
+  }
+  c.putImageData(data,0,0)
+ })
+}
+
+installMobile7()
 ready.then(()=>{
 prepare();setupScenes();try{lens=glassEngine()}catch(e){console.warn(e.message)}
 
